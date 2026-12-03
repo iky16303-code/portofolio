@@ -1566,6 +1566,19 @@ html, body {
 .viewer-error{padding:clamp(25px,5vw,48px);text-align:left;color:#b8d9bd;font:11px/2 "DM Mono";min-height:245px;background:radial-gradient(ellipse at 90% 0%,#4c171b33,transparent 50%),#06120d}
 .viewer-error h4{margin:0 0 12px;color:#ff8b80;font:clamp(18px,4vw,25px) "DM Mono";letter-spacing:.04em}
 .viewer-error p{margin:5px 0;color:#b9cbbd}.viewer-error .error-code{color:#ff8b80}.viewer-error .retry-note{margin-top:18px;color:#d7bd83}
+
+.viewer-terminal{padding:24px 22px 18px;background:radial-gradient(ellipse at 90% 0%,#244c3730,transparent 55%),#06120d;color:#b9cbbd;font:12px/1.9 "DM Mono",monospace;min-height:210px}
+.viewer-terminal-head{display:flex;justify-content:space-between;gap:12px;color:#d7bd83;font-size:10px;letter-spacing:.14em;border-bottom:1px solid #d7bd8330;padding:0 0 12px;margin:0 0 14px}
+.viewer-terminal-head span{color:#8bd49b}
+.viewer-terminal-output{min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere}
+.viewer-terminal-output .line{display:block;min-height:1.8em}
+.viewer-terminal-output .muted-line{color:#91a99a}.viewer-terminal-output .gold-line{color:#d7bd83}.viewer-terminal-output .error-line{color:#ff8b80}
+.viewer-media-stage{padding:16px;background:#020906;display:grid;place-items:center;min-height:180px}
+.viewer-media-stage img,.viewer-media-stage video{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 40px #0009}
+.viewer-media-stage video{width:100%}
+#terminalViewer .viewer-frame{border-color:#d7bd8366}
+#terminalViewer .viewer-caption{background:#06120d}
+
 @keyframes terminalIn{to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes consoleLine{from{opacity:0;transform:translateX(-7px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 @keyframes caretBlink{50%{opacity:0}}
@@ -1745,8 +1758,17 @@ html, body {
   </div>
  </div>
 </section>
-<div id="terminalViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Status akses arsip">
- <div class="viewer-frame"><button class="viewer-close" type="button" aria-label="Tutup notifikasi">×</button><div class="viewer-error"><h4>ACCESS RESTRICTED</h4><p class="error-code">[ ERROR 0xA17F ] MEDIA PREVIEW BLOCKED</p><p>Permintaan untuk membuka pratinjau media tidak dapat diproses.</p><p>Konten tetap terdaftar dalam indeks arsip. Akses pratinjau tidak tersedia pada sesi ini.</p><p class="retry-note">STATUS: REQUEST TERMINATED · ARCHIVE INTEGRITY: VERIFIED</p><span class="console-caret" aria-hidden="true"></span></div><div class="viewer-caption">IKY SECURE MEDIA ARCHIVE · ACCESS CONTROL</div></div>
+<div id="terminalViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pratinjau media arsip">
+ <div class="viewer-frame">
+  <button class="viewer-close" type="button" aria-label="Tutup pratinjau">×</button>
+  <div class="viewer-terminal" id="viewerTerminal">
+   <div class="viewer-terminal-head">IKY SECURE MEDIA ARCHIVE <span>● LIVE</span></div>
+   <div class="viewer-terminal-output" id="viewerTerminalOutput"><span class="console-caret" aria-hidden="true"></span></div>
+  </div>
+  <div class="viewer-media-stage" id="viewerMediaStage" hidden></div>
+  <div class="viewer-caption" id="viewerCaption">MEDIA PREVIEW · SECURE SESSION</div>
+ </div>
+</div>
 </div>
 
 </main>
@@ -2105,6 +2127,9 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  const gallery=document.querySelector('.terminal-gallery');
  const grid=document.getElementById('terminalGrid');
  const viewer=document.getElementById('terminalViewer');
+ const viewerOutput=document.getElementById('viewerTerminalOutput');
+ const viewerStage=document.getElementById('viewerMediaStage');
+ const viewerCaption=document.getElementById('viewerCaption');
  const output=document.getElementById('archiveOutput');
  const consolePanel=document.getElementById('archiveConsole');
  const footnote=document.getElementById('archiveFootnote');
@@ -2138,6 +2163,7 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  const progressValue=processing.querySelector('.progress-value');
 
  const close=()=>{
+  ++runId;
   viewer.classList.remove('open');
   viewer.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
@@ -2296,48 +2322,64 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
   if(token===runId)filters.forEach(button=>button.disabled=false);
  };
 
- const showError=(item)=>{
+const showMedia=async(item)=>{
   const label=item.dataset.label||'UNKNOWN MEDIA';
-  const kind=(item.dataset.kind||'media').toUpperCase();
-  consolePanel.classList.add('is-error');
-  writeError([
-   {text:'[ REQUEST ] '+kind+' / '+label,type:'muted-line'},
-   {text:'[ CHECK ] Validating preview permission...'},
-   {text:'[ ERROR 0xA17F ] PREVIEW ACCESS DENIED',type:'error-line'},
-   {text:'[ SYSTEM ] Media preview is restricted for this session.',type:'error-line'},
-   {text:'[ STATUS ] Archive record preserved · No file was modified.',type:'gold-line'}
-  ]);
+  const kind=(item.dataset.kind||'media').toLowerCase();
+  const src=item.dataset.src;
+  if(!src)return;
+  const token=++runId;
+  viewerOutput.replaceChildren();
+  viewerStage.replaceChildren();
+  viewerStage.hidden=true;
+  viewerCaption.textContent='MEDIA PREVIEW · SECURE SESSION';
   viewer.classList.add('open');
   viewer.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
+  const entries=[
+   {text:'[ REQUEST ] '+kind.toUpperCase()+' / '+label,type:'muted-line'},
+   {text:'[ SYSTEM ] Opening secure media channel...'},
+   {text:'[ CHECK ] Verifying archive file reference...'},
+   {text:'[ CHECK ] Preparing media preview...',type:'gold-line'}
+  ];
+  const typeText=async(text,className)=>{
+   if(token!==runId||!viewer.classList.contains('open'))return;
+   const line=document.createElement('span');line.className='line '+(className||'');
+   const node=document.createTextNode('');const caret=document.createElement('span');
+   caret.className='console-caret';caret.setAttribute('aria-hidden','true');
+   line.append(node,caret);viewerOutput.appendChild(line);
+   for(let i=0;i<text.length;i++){
+    if(token!==runId||!viewer.classList.contains('open'))return;
+    node.textContent+=text[i];await wait(17);
+   }
+   caret.remove();
+  };
+  for(const entry of entries)await typeText(entry.text,entry.type);
+  if(token!==runId||!viewer.classList.contains('open'))return;
+  const media=kind==='video'?document.createElement('video'):document.createElement('img');
+  media.src=src;
+  if(kind==='video'){media.controls=true;media.playsInline=true;media.preload='metadata';}
+  else{media.alt=label;media.loading='eager';}
+  media.addEventListener('error',()=>{
+   if(token!==runId)return;
+   viewerStage.replaceChildren();const msg=document.createElement('p');
+   msg.className='line error-line';
+   msg.textContent='[ ERROR ] File tidak ditemukan atau format tidak dapat dibaca. Periksa nama dan lokasi file di GitHub.';
+   viewerStage.appendChild(msg);viewerStage.hidden=false;
+   viewerCaption.textContent='PREVIEW FAILED · CHECK FILE PATH';
+  },{once:true});
+  media.addEventListener(kind==='video'?'loadedmetadata':'load',()=>{
+   if(token===runId)viewerCaption.textContent='ARCHIVE VERIFIED · '+label+' · '+(kind==='video'?'VIDEO MP4':'IMAGE');
+  },{once:true});
+  viewerStage.appendChild(media);viewerStage.hidden=false;
+  viewerCaption.textContent='PREVIEW READY · '+label;
  };
- const writeError=lines=>{
-  ++runId;
-  gallery.classList.remove('is-loading','system-live');
-  consolePanel.classList.remove('is-loading');
-  setProgress(0,'ACCESS BLOCKED');
-  output.replaceChildren();
-  lines.forEach((entry,index)=>{
-   const line=document.createElement('span');
-   line.className='line '+(entry.type||'');
-   line.textContent=entry.text;
-   line.style.animationDelay=(index*95)+'ms';
-   output.appendChild(line);
-  });
-  const caret=document.createElement('span');
-  caret.className='console-caret';
-  caret.setAttribute('aria-hidden','true');
-  output.appendChild(caret);
-  filters.forEach(button=>button.disabled=false);
- };
-
  filters.forEach(button=>button.addEventListener('click',()=>{
   runDirectory(button.dataset.galleryFilter);
  }));
  grid.addEventListener('click',event=>{
   const item=event.target.closest('.terminal-item');
   if(!item)return;
-  showError(item);
+  showMedia(item);
  });
  viewer.querySelector('.viewer-close').addEventListener('click',close);
  viewer.addEventListener('click',event=>{if(event.target===viewer)close();});
