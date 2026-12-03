@@ -1558,7 +1558,29 @@ html, body {
 .console-caret{display:inline-block;width:7px;height:13px;margin-left:3px;vertical-align:-2px;background:#a8e0b2;animation:caretBlink .8s steps(2,end) infinite}
 .archive-console.is-error{border-color:#d96f6680;animation:consoleShake .38s ease}
 .archive-console.is-error .console-caret{background:#ff8075}
-#terminalViewer{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:22px;background:rgba(1,8,5,.94);backdrop-filter:blur(18px)}
+#terminalViewer{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:none;place-items:center;padding:12px;
+ background:#020906!important;backdrop-filter:none!important;
+ overflow:hidden!important;overscroll-behavior:none!important;
+ touch-action:none!important;isolation:isolate;
+}
+#terminalViewer.open{display:grid;animation:viewerFade .25s ease}
+#terminalViewer .viewer-frame{
+ position:relative;width:min(100%,760px);
+ max-height:calc(100dvh - 24px);max-height:calc(100vh - 24px);
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+ touch-action:pan-y!important;-webkit-overflow-scrolling:touch;
+ border:1px solid #d7bd8366;border-radius:16px;
+ background:#06120d!important;box-shadow:0 25px 90px #000;
+ scrollbar-width:thin;scrollbar-color:#8cbd9166 transparent;
+}
+#terminalViewer .viewer-terminal,#terminalViewer .viewer-media-stage,#terminalViewer .viewer-caption{
+ position:relative;z-index:1;
+}
+#terminalViewer .viewer-close{position:sticky;float:right;top:10px;margin:10px 10px -52px 0;right:auto;z-index:5;width:42px;height:42px;border:1px solid #e5d49c88;border-radius:50%;background:#07160fe8;color:#f4e8c8;font-size:23px;cursor:pointer}
+body.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!important}
 #terminalViewer.open{display:grid;animation:viewerFade .25s ease}
 #terminalViewer .viewer-frame{position:relative;width:min(100%,760px);max-height:88vh;border:1px solid #d96f6680;border-radius:16px;overflow:hidden;background:#06120d;box-shadow:0 25px 90px #000}
 #terminalViewer .viewer-close{position:absolute;right:12px;top:12px;z-index:3;width:42px;height:42px;border:1px solid #e5d49c88;border-radius:50%;background:#07160fe8;color:#f4e8c8;font-size:23px;cursor:pointer}
@@ -1576,7 +1598,7 @@ html, body {
 .viewer-media-stage{padding:16px;background:#020906;display:grid;place-items:center;min-height:180px}
 .viewer-media-stage img,.viewer-media-stage video{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 40px #0009}
 .viewer-media-stage video{width:100%}
-#terminalViewer .viewer-frame{border-color:#d7bd8366}
+#terminalViewer .viewer-frame{border-color:#d7bd8366;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 #terminalViewer .viewer-caption{background:#06120d}
 
 @keyframes terminalIn{to{opacity:1;transform:translateY(0) scale(1)}}
@@ -2162,11 +2184,32 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  const processLabel=processing.querySelector('strong');
  const progressValue=processing.querySelector('.progress-value');
 
+ let savedPageY=0;
+ const lockPage=()=>{
+  savedPageY=window.scrollY||window.pageYOffset||0;
+  document.documentElement.classList.add('media-viewer-open');
+  document.body.classList.add('media-viewer-open');
+  document.body.style.position='fixed';
+  document.body.style.top=(-savedPageY)+'px';
+  document.body.style.left='0';
+  document.body.style.right='0';
+  document.body.style.width='100%';
+ };
+ const unlockPage=()=>{
+  document.documentElement.classList.remove('media-viewer-open');
+  document.body.classList.remove('media-viewer-open');
+  document.body.style.position='';
+  document.body.style.top='';
+  document.body.style.left='';
+  document.body.style.right='';
+  document.body.style.width='';
+  window.scrollTo(0,savedPageY);
+ };
  const close=()=>{
   ++runId;
   viewer.classList.remove('open');
   viewer.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';
+  unlockPage();
  };
  const setProgress=(value,label)=>{
   progressBar.style.width=value+'%';
@@ -2334,7 +2377,7 @@ const showMedia=async(item)=>{
   viewerCaption.textContent='MEDIA PREVIEW · SECURE SESSION';
   viewer.classList.add('open');
   viewer.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
+  lockPage();
   const entries=[
    {text:'[ REQUEST ] '+kind.toUpperCase()+' / '+label,type:'muted-line'},
    {text:'[ SYSTEM ] Opening secure media channel...'},
@@ -2382,7 +2425,8 @@ const showMedia=async(item)=>{
   showMedia(item);
  });
  viewer.querySelector('.viewer-close').addEventListener('click',close);
- viewer.addEventListener('click',event=>{if(event.target===viewer)close();});
+ viewer.addEventListener('click',event=>{if(event.target===viewer)event.preventDefault();});
+ viewer.addEventListener('touchmove',event=>{if(!event.target.closest('.viewer-frame'))event.preventDefault();},{passive:false});
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&viewer.classList.contains('open'))close();
  });
