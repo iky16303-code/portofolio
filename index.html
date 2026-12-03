@@ -1511,6 +1511,70 @@ html, body {
 }
 
 </style>
+<style>
+
+/* ===== IKY ARCHIVE INTERFACE — isolated gallery module ===== */
+#gallery{scroll-margin-top:105px}
+.terminal-gallery{position:relative;overflow:visible;padding:clamp(18px,3vw,30px);border:1px solid rgba(215,189,131,.34);border-radius:25px;background:linear-gradient(145deg,rgba(3,14,10,.97),rgba(10,31,22,.94));box-shadow:0 22px 65px #0008,inset 0 1px #d7bd8330}
+.terminal-gallery:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(157,226,177,.17) 4px);mix-blend-mode:screen}
+.terminal-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.terminal-status{font:10px "DM Mono",monospace;letter-spacing:.13em;color:#b8d9bd}
+.terminal-status:before{content:"●";color:#8ce3a1;margin-right:9px;text-shadow:0 0 10px #8ce3a1}
+.terminal-title{font:clamp(21px,4vw,32px) "DM Mono",monospace;letter-spacing:-.055em;color:#f2e8c9;margin:8px 0}
+.terminal-title span{color:#d7bd83;text-shadow:0 0 18px #d7bd8355}
+.terminal-desc{font-size:11px;line-height:1.85;color:#bdcabb;max-width:580px}
+.terminal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.terminal-tabs button{border:1px solid #d7bd8350;background:#ffffff08;color:#e5e8dc;padding:10px 16px;border-radius:30px;font:10px "DM Mono";letter-spacing:.06em;cursor:pointer;transition:.25s}
+.terminal-tabs button.active,.terminal-tabs button:hover{background:linear-gradient(120deg,#d7bd83,#86b995);color:#102016;box-shadow:0 0 22px #a5c99b35}
+.terminal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.terminal-item{position:relative;overflow:hidden;aspect-ratio:4/5;border:1px solid #d7bd8340;border-radius:14px;background:#08170f;cursor:pointer;isolation:isolate;transform:translateY(18px) scale(.97);opacity:0;animation:terminalIn .65s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms);transition:border-color .3s,transform .35s,box-shadow .35s}
+.terminal-item:hover{transform:translateY(-6px) scale(1.025);border-color:#e5d49c;box-shadow:0 12px 32px #0008,0 0 20px #d7bd8324}
+.terminal-item img,.terminal-item video{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s,filter .5s;filter:saturate(.8) contrast(1.08)}
+.terminal-item:hover img,.terminal-item:hover video{transform:scale(1.09);filter:saturate(1.15) contrast(1.08)}
+.terminal-item:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,10,6,.05),transparent 42%,rgba(2,10,6,.78))}
+.terminal-item-label{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;color:#f1e8cb;font:9px "DM Mono";letter-spacing:.08em;text-shadow:0 2px 7px #000}
+.terminal-item-label small{display:block;color:#b8d9bd;font-size:8px;margin-top:5px}
+.terminal-item .terminal-corner{position:absolute;z-index:2;top:9px;left:9px;border:1px solid #d7bd8366;border-radius:4px;padding:4px 6px;background:#06150fc9;color:#e6d39a;font:8px "DM Mono"}
+.terminal-empty-note{font:10px "DM Mono";color:#a9bda9;margin-top:16px}
+.terminal-gallery [hidden]{display:none!important}
+.archive-console.is-loading{border-color:rgba(215,189,131,.58);box-shadow:inset 0 0 35px #0008,0 0 24px rgba(140,227,161,.08)}
+/* SYSTEM stream behaves like live keyboard output: no progress/loading indicators. */
+.terminal-gallery.system-live .console-progress,.terminal-gallery.system-live .console-processing{display:none!important}
+.terminal-gallery.system-live .archive-console{border-color:rgba(134,185,149,.32);box-shadow:inset 0 0 35px #0008,0 12px 35px #0005}
+.terminal-gallery.system-live .console-caret{display:inline-block!important;vertical-align:-.12em;width:.72em;height:1.05em;margin-left:2px;background:#a8e5b5;box-shadow:0 0 9px #9fe8b477;animation:caretBlink .8s steps(1,end) infinite}
+@keyframes caretBlink{0%,48%{opacity:1}49%,100%{opacity:0}}
+.console-progress{position:relative;height:3px;margin-top:12px;background:#8cbd9125;border-radius:9px;overflow:hidden}
+.console-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8ce3a1,#d7bd83);box-shadow:0 0 12px #8ce3a1;transition:width .12s linear}
+.console-processing{position:relative;display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:#8eaa94;font:9px "DM Mono",monospace;letter-spacing:.12em}
+.console-processing strong{color:#d7bd83;font-weight:400}
+.terminal-gallery.is-loading .terminal-tabs button{opacity:1;pointer-events:auto}
+.archive-console{position:relative;height:340px;min-height:340px;max-height:340px;padding:19px 20px;border:1px solid rgba(134,185,149,.32);border-radius:15px;background:linear-gradient(145deg,rgba(1,9,6,.98),rgba(5,20,13,.98));box-shadow:inset 0 0 35px #0008,0 12px 35px #0005;overflow:hidden;display:flex;flex-direction:column}
+.archive-console:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(128,204,151,.045) 24px);opacity:.75}
+.console-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #8cbd9130;color:#9db7a1;font:9px "DM Mono";letter-spacing:.12em}
+.console-lights{display:flex;gap:5px}.console-lights i{width:7px;height:7px;border-radius:50%;background:#8ce3a1;box-shadow:0 0 9px #8ce3a177}.console-lights i:nth-child(2){background:#d7bd83}.console-lights i:nth-child(3){background:#d9786d}
+.console-output{position:relative;flex:1;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;padding-top:14px;color:#b9d8bd;font:11px/1.45 "DM Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#8cbd9166 transparent;overscroll-behavior:contain}
+.console-output .line{display:block;min-height:0;margin:0;padding:0;line-height:1.45;animation:consoleLine .35s ease both}
+.console-output .muted-line{color:#718c77}.console-output .gold-line{color:#ddc78f}.console-output .error-line{color:#ff8b80;text-shadow:0 0 12px #ff625544}
+.console-caret{display:inline-block;width:7px;height:13px;margin-left:3px;vertical-align:-2px;background:#a8e0b2;animation:caretBlink .8s steps(2,end) infinite}
+.archive-console.is-error{border-color:#d96f6680;animation:consoleShake .38s ease}
+.archive-console.is-error .console-caret{background:#ff8075}
+#terminalViewer{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:22px;background:rgba(1,8,5,.94);backdrop-filter:blur(18px)}
+#terminalViewer.open{display:grid;animation:viewerFade .25s ease}
+#terminalViewer .viewer-frame{position:relative;width:min(100%,760px);max-height:88vh;border:1px solid #d96f6680;border-radius:16px;overflow:hidden;background:#06120d;box-shadow:0 25px 90px #000}
+#terminalViewer .viewer-close{position:absolute;right:12px;top:12px;z-index:3;width:42px;height:42px;border:1px solid #e5d49c88;border-radius:50%;background:#07160fe8;color:#f4e8c8;font-size:23px;cursor:pointer}
+#terminalViewer .viewer-caption{padding:12px 16px;color:#d7bd83;font:10px "DM Mono";letter-spacing:.12em;border-top:1px solid #d7bd8330}
+.viewer-error{padding:clamp(25px,5vw,48px);text-align:left;color:#b8d9bd;font:11px/2 "DM Mono";min-height:245px;background:radial-gradient(ellipse at 90% 0%,#4c171b33,transparent 50%),#06120d}
+.viewer-error h4{margin:0 0 12px;color:#ff8b80;font:clamp(18px,4vw,25px) "DM Mono";letter-spacing:.04em}
+.viewer-error p{margin:5px 0;color:#b9cbbd}.viewer-error .error-code{color:#ff8b80}.viewer-error .retry-note{margin-top:18px;color:#d7bd83}
+@keyframes terminalIn{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes consoleLine{from{opacity:0;transform:translateX(-7px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes caretBlink{50%{opacity:0}}
+@keyframes consoleShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes viewerFade{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){.terminal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.terminal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.terminal-item{border-radius:11px}.terminal-gallery{padding:15px}.archive-console{padding:15px}.console-output{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.terminal-item{animation:none;opacity:1;transform:none}.terminal-item img,.terminal-item video{transition:none}.console-output .line{animation:none}.console-caret{animation:none}}
+</style>
 </head>
 <body>
 <div class="site-video-bg" aria-hidden="true">
@@ -1640,6 +1704,51 @@ html, body {
 <section id="education"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / Education</div><h2>Where I <span class="gradient">learn.</span></h2></div></div><div class="education glass"><img src="./school-logo.jpg" alt="Logo SMAN 1 Kapuas Murung"><div><h3>SMAN 1 KAPUAS MURUNG</h3><p>Siswa kelas XII · Perjalanan belajar, bertumbuh, dan mengembangkan kreativitas di bidang teknologi.</p></div></div></div></section>
 <section id="music"><div class="wrap"><div class="music-box glass"><div><div class="eyebrow">05 / Personal Soundtrack</div><h3>Your vibe. Your <span class="gradient">sound.</span></h3><p>Musik pilihan pribadi IKY. Gunakan tombol gelembung musik yang mengambang untuk memutar atau menghentikan soundtrack. Musik akan berulang selama halaman dibuka.</p><span class="tag">PERSONAL AUDIO · LOOP ENABLED</span></div><div class="track-list"><div class="track"><span>♫&nbsp; Musik pilihan IKY</span><strong>MP3 · LOOP</strong></div><p style="margin:0">Jika browser memblokir autoplay, sentuh layar sekali atau tekan tombol musik mengambang untuk mulai mendengarkan.</p></div></div></div></section>
 <section id="contact"><div class="wrap"><div class="contact glass"><div class="eyebrow">06 / Get in touch</div><h2>Let’s create<br><span class="gradient">something great.</span></h2><p>Terbuka untuk berbagi ide, belajar bersama, dan kolaborasi positif.</p><div class="socials"><a href="https://www.instagram.com/rootuser_0266/" target="_blank" rel="noopener">◎ Instagram · @rootuser_0266</a><a href="https://github.com/iky1603-code" target="_blank" rel="noopener">⌘ GitHub · iky1603-code</a></div></div></div></section>
+
+<section id="gallery">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="eyebrow">07 / Visual archive</div><h2>Captured <span class="gradient">moments.</span></h2></div>
+   <p>Galeri visual personal dengan nuansa terminal digital, animasi sinematik, dan tampilan responsif.</p>
+  </div>
+  <div class="terminal-gallery">
+   <div class="terminal-head">
+    <div><div class="terminal-status">SYSTEM ONLINE · IKY MEDIA ARCHIVE</div><h3 class="terminal-title">MEDIA_<span>ARCHIVES</span></h3><div class="terminal-desc">Pusat dokumentasi visual pribadi. Setiap direktori tercatat dalam sistem arsip digital dengan status akses dan integritas berkas.</div></div>
+    <div class="terminal-status">ARCHIVE INDEX · SYSTEM ACTIVE</div>
+   </div>
+   <div class="terminal-tabs" role="group" aria-label="Filter galeri">
+    <button class="active" type="button" data-gallery-filter="archives">SYSTEM</button>
+    <button type="button" data-gallery-filter="photo">PHOTOS</button>
+    <button type="button" data-gallery-filter="video">VIDEOS</button>
+   </div>
+   <div class="archive-console" id="archiveConsole" aria-live="polite">
+    <div class="console-top"><span>IKY / SECURE MEDIA INDEX</span><span class="console-lights"><i></i><i></i><i></i></span><span>SESSION: ACTIVE</span></div>
+    <div class="console-output" id="archiveOutput"><span class="line muted-line">[ 00:00:01 ] Establishing archive interface...</span><span class="line">[ 00:00:02 ] Verifying local media registry...</span><span class="line gold-line">[ 00:00:03 ] ARCHIVE INDEX READY</span><span class="line">System stream initialized · Awaiting directory commands</span><span class="line muted-line">Select a directory to inspect its registered entries.</span><span class="console-caret" aria-hidden="true"></span></div>
+   </div>
+   <div class="terminal-grid" id="terminalGrid" hidden>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-01.webp" data-label="PHOTO 001" style="--i:1"><span class="terminal-corner">IMG_001</span><img src="./gallery-photo-01.webp" alt="Galeri foto 01" loading="lazy"><span class="terminal-item-label">PHOTO_001<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-02.webp" data-label="PHOTO 002" style="--i:2"><span class="terminal-corner">IMG_002</span><img src="./gallery-photo-02.webp" alt="Galeri foto 02" loading="lazy"><span class="terminal-item-label">PHOTO_002<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-03.webp" data-label="PHOTO 003" style="--i:3"><span class="terminal-corner">IMG_003</span><img src="./gallery-photo-03.webp" alt="Galeri foto 03" loading="lazy"><span class="terminal-item-label">PHOTO_003<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-04.webp" data-label="PHOTO 004" style="--i:4"><span class="terminal-corner">IMG_004</span><img src="./gallery-photo-04.webp" alt="Galeri foto 04" loading="lazy"><span class="terminal-item-label">PHOTO_004<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-05.webp" data-label="PHOTO 005" style="--i:5"><span class="terminal-corner">IMG_005</span><img src="./gallery-photo-05.webp" alt="Galeri foto 05" loading="lazy"><span class="terminal-item-label">PHOTO_005<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-06.webp" data-label="PHOTO 006" style="--i:6"><span class="terminal-corner">IMG_006</span><img src="./gallery-photo-06.webp" alt="Galeri foto 06" loading="lazy"><span class="terminal-item-label">PHOTO_006<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-07.webp" data-label="PHOTO 007" style="--i:7"><span class="terminal-corner">IMG_007</span><img src="./gallery-photo-07.webp" alt="Galeri foto 07" loading="lazy"><span class="terminal-item-label">PHOTO_007<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-08.webp" data-label="PHOTO 008" style="--i:8"><span class="terminal-corner">IMG_008</span><img src="./gallery-photo-08.webp" alt="Galeri foto 08" loading="lazy"><span class="terminal-item-label">PHOTO_008<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-09.webp" data-label="PHOTO 009" style="--i:9"><span class="terminal-corner">IMG_009</span><img src="./gallery-photo-09.webp" alt="Galeri foto 09" loading="lazy"><span class="terminal-item-label">PHOTO_009<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-10.webp" data-label="PHOTO 010" style="--i:10"><span class="terminal-corner">IMG_010</span><img src="./gallery-photo-10.webp" alt="Galeri foto 10" loading="lazy"><span class="terminal-item-label">PHOTO_010<small>IMAGE FILE · WEBP</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-01.mp4" data-label="VIDEO 001" style="--i:11"><span class="terminal-corner">VID_001</span><video src="./gallery-video-01.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_001<small>VIDEO FILE · MP4</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-02.mp4" data-label="VIDEO 002" style="--i:12"><span class="terminal-corner">VID_002</span><video src="./gallery-video-02.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_002<small>VIDEO FILE · MP4</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-03.mp4" data-label="VIDEO 003" style="--i:13"><span class="terminal-corner">VID_003</span><video src="./gallery-video-03.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_003<small>VIDEO FILE · MP4</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-04.mp4" data-label="VIDEO 004" style="--i:14"><span class="terminal-corner">VID_004</span><video src="./gallery-video-04.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_004<small>VIDEO FILE · MP4</small></span></button>
+   </div>
+   <div class="terminal-empty-note" id="archiveFootnote">> DIRECTORY: /IKY/ARCHIVES — INDEX VERIFIED · LOCAL MEDIA REFERENCES REGISTERED</div>
+  </div>
+ </div>
+</section>
+<div id="terminalViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Status akses arsip">
+ <div class="viewer-frame"><button class="viewer-close" type="button" aria-label="Tutup notifikasi">×</button><div class="viewer-error"><h4>ACCESS RESTRICTED</h4><p class="error-code">[ ERROR 0xA17F ] MEDIA PREVIEW BLOCKED</p><p>Permintaan untuk membuka pratinjau media tidak dapat diproses.</p><p>Konten tetap terdaftar dalam indeks arsip. Akses pratinjau tidak tersedia pada sesi ini.</p><p class="retry-note">STATUS: REQUEST TERMINATED · ARCHIVE INTEGRITY: VERIFIED</p><span class="console-caret" aria-hidden="true"></span></div><div class="viewer-caption">IKY SECURE MEDIA ARCHIVE · ACCESS CONTROL</div></div>
+</div>
+
 </main>
 <div class="wave-dock" aria-label="Navigasi utama">
  <a href="#home" class="active" aria-label="Beranda"><span class="dock-icon">⌂</span><span>Home</span></a>
@@ -1647,6 +1756,7 @@ html, body {
  <a href="#work" aria-label="Karya"><span class="dock-icon">⌘</span><span>Works</span></a>
  <a href="#achievement" aria-label="Pencapaian"><span class="dock-icon">✧</span><span>Milestone</span></a>
  <a href="#contact" aria-label="Kontak"><span class="dock-icon">✉</span><span>Contact</span></a>
+ <a href="#gallery" aria-label="Foto dan video"><span class="dock-icon">▧</span><span>Gallery</span></a>
 </div>
 
 <footer>© 2026 RISQIE KAMAL / IKY · DESIGNED WITH CURIOSITY · PORTFOLIO CREATED 14 NOVEMBER 2026</footer>
@@ -1945,14 +2055,38 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  dock.forEach(a=>a.addEventListener('click',()=>{dock.forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
 })();
 
-// Original ambient soundtrack: autoplay is attempted, then gracefully unlocked on first interaction
-// because mobile browsers may block audible autoplay until the visitor taps the page.
-(function(){
+// Ambient soundtrack: stronger playback level with gentle peak control
+(()=>{
  const audio=document.getElementById('ambientMusic'),orb=document.getElementById('soundOrb');
  if(!audio||!orb)return;
- audio.volume=.28;
+ audio.volume=1;
+ let audioContext=null,mediaSource=null,levelBoost=null,peakControl=null;
+ const prepareLouderAudio=async()=>{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  try{
+   if(!audioContext){
+    audioContext=new AudioContextClass();
+    mediaSource=audioContext.createMediaElementSource(audio);
+    peakControl=audioContext.createDynamicsCompressor();
+    peakControl.threshold.value=-9;
+    peakControl.knee.value=12;
+    peakControl.ratio.value=3;
+    peakControl.attack.value=.004;
+    peakControl.release.value=.24;
+    levelBoost=audioContext.createGain();
+    levelBoost.gain.value=1.35;
+    mediaSource.connect(peakControl);
+    peakControl.connect(levelBoost);
+    levelBoost.connect(audioContext.destination);
+   }
+   if(audioContext.state==='suspended')await audioContext.resume();
+  }catch(error){
+   audio.volume=1;
+  }
+ };
  const paint=()=>{const on=!audio.paused;orb.classList.toggle('playing',on);orb.setAttribute('aria-pressed',String(on));orb.setAttribute('aria-label',on?'Matikan musik latar':'Putar musik latar');orb.querySelector('.sound-label').textContent=on?'SOUND ON':'SOUND OFF'};
- const play=()=>audio.play().then(paint).catch(paint);
+ const play=async()=>{await prepareLouderAudio();return audio.play().then(paint).catch(paint)};
  orb.addEventListener('click',()=>{if(audio.paused)play();else{audio.pause();paint()}});
  audio.addEventListener('play',paint);audio.addEventListener('pause',paint);
  window.addEventListener('pointerdown',()=>{if(audio.paused)play()},{once:true,passive:true});
@@ -1963,6 +2097,254 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  window.addEventListener('pagehide',stopWhenLeaving);
  window.addEventListener('freeze',stopWhenLeaving);
  play();
+})();
+
+
+// ===== IKY ARCHIVE CONSOLE — live keyboard typewriter =====
+(function(){
+ const gallery=document.querySelector('.terminal-gallery');
+ const grid=document.getElementById('terminalGrid');
+ const viewer=document.getElementById('terminalViewer');
+ const output=document.getElementById('archiveOutput');
+ const consolePanel=document.getElementById('archiveConsole');
+ const footnote=document.getElementById('archiveFootnote');
+ if(!gallery||!grid||!viewer||!output||!consolePanel)return;
+
+ const filters=[...gallery.querySelectorAll('[data-gallery-filter]')];
+ let runId=0;
+ let systemStarted=false;
+ let systemCycle=0;
+ let activeDirectory=null;
+ let systemSnapshot='';
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+ // Progress display is created inside the existing console; no other page section is touched.
+ let progress=consolePanel.querySelector('.console-progress');
+ if(!progress){
+  progress=document.createElement('div');
+  progress.className='console-progress';
+  progress.innerHTML='<span></span>';
+  consolePanel.appendChild(progress);
+ }
+ let processing=consolePanel.querySelector('.console-processing');
+ if(!processing){
+  processing=document.createElement('div');
+  processing.className='console-processing';
+  processing.innerHTML='<span>PROCESS: <strong>STANDBY</strong></span><span class="progress-value">0%</span>';
+  consolePanel.appendChild(processing);
+ }
+ const progressBar=progress.querySelector('span');
+ const processLabel=processing.querySelector('strong');
+ const progressValue=processing.querySelector('.progress-value');
+
+ const close=()=>{
+  viewer.classList.remove('open');
+  viewer.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+ };
+ const setProgress=(value,label)=>{
+  progressBar.style.width=value+'%';
+  progressValue.textContent=value+'%';
+  processLabel.textContent=label;
+ };
+ const typeLine=async(text,className,token)=>{
+  // Keep exactly one caret attached to the character currently being typed.
+  output.querySelectorAll('.console-caret').forEach(node=>node.remove());
+  const line=document.createElement('span');
+  line.className='line '+(className||'');
+  const typed=document.createTextNode('');
+  const caret=document.createElement('span');
+  caret.className='console-caret';
+  caret.setAttribute('aria-hidden','true');
+  line.append(typed,caret);
+  output.appendChild(line);
+  for(let i=0;i<text.length;i++){
+   if(token!==runId)return false;
+   typed.data+=text[i];
+   if(activeDirectory==='archives')systemSnapshot=output.innerHTML;
+   // Scroll only the text area inside SYSTEM, never the document.
+   output.scrollTop=output.scrollHeight;
+   const ch=text[i];
+   await wait(ch===' '?42:(ch==='.'?78:34));
+  }
+  await wait(260);
+  if(activeDirectory==='archives')systemSnapshot=output.innerHTML;
+  return token===runId;
+ };
+ const renderSequence=async({lines,filter,footnoteText,token})=>{
+  const isSystem=filter==='archives';
+  gallery.classList.toggle('system-live',isSystem);
+  gallery.classList.toggle('is-loading',!isSystem);
+  consolePanel.classList.remove('is-error');
+  consolePanel.classList.toggle('is-loading',!isSystem);
+  grid.hidden=true;
+  if(isSystem){
+   if(systemSnapshot)output.innerHTML=systemSnapshot;
+   else output.replaceChildren();
+  }else{
+   output.replaceChildren();
+   setProgress(0,'INITIALIZING');
+  }
+
+  if(filter==='archives'){
+   const stream=[
+    'Boot sequence verified · Secure archive kernel online',
+    'Monitoring directory integrity ............ OK',
+    'Background process scheduler .............. ACTIVE',
+    'Synchronizing local media references ...... RUNNING',
+    'Memory allocation status .................. STABLE',
+    'Access-control daemon ..................... LISTENING',
+    'Checksum monitor .......................... NOMINAL',
+    'Waiting for incoming system event .........',
+    'Refreshing archive index cache ............ DONE',
+    'Filesystem observer ....................... ACTIVE',
+    'Session heartbeat ......................... RECEIVED',
+    'Maintaining encrypted session ............. OK',
+    'No critical system faults detected ........ CLEAR',
+    'Background verification cycle ............. CONTINUING'
+   ];
+   let cycle=systemCycle;
+   while(token===runId){
+    for(const message of stream){
+     if(token!==runId)return;
+     const stamp=new Date().toLocaleTimeString('en-GB',{hour12:false});
+     const ok=await typeLine('[ '+stamp+' ] '+message,cycle%4===0?'muted-line':(cycle%5===0?'gold-line':''),token);
+     if(!ok)return;
+     while(output.children.length>42)output.removeChild(output.firstElementChild);
+     // Follow the newest line inside the SYSTEM panel only; never move the page.
+     output.scrollTop=output.scrollHeight;
+     cycle++;
+     systemCycle=cycle;
+     systemSnapshot=output.innerHTML;
+     await wait(320);
+    }
+   }
+   return;
+  }
+
+  const total=lines.length;
+  for(let i=0;i<total;i++){
+   if(token!==runId)return;
+   const line=lines[i];
+   const ok=await typeLine(line.text,line.type,token);
+   if(!ok)return;
+   const percent=Math.round(((i+1)/total)*100);
+   setProgress(percent,percent===100?'READY':'PROCESSING');
+  }
+  if(token!==runId)return;
+
+  // Reveal the selected media directory only after the final line has finished typing.
+  grid.querySelectorAll('.terminal-item').forEach(item=>{
+   item.hidden=filter!=='all'&&item.dataset.kind!==filter;
+  });
+  grid.hidden=false;
+  // typeLine() already leaves one caret at the end of the final typed line.
+  // Do not append another caret here; that caused the duplicate block on the next row.
+  if(footnote)footnote.textContent=footnoteText;
+  setProgress(100,'COMPLETE');
+  consolePanel.classList.remove('is-loading');
+  gallery.classList.remove('is-loading');
+ };
+
+ const sequences={
+  archives:{
+   filter:'archives',
+   footnote:'> SYSTEM STREAM: LIVE · PROCESS RUNNING',
+   lines:[]
+  },
+  photo:{
+   filter:'photo',
+   footnote:'> DIRECTORY: /IKY/MEDIA/IMAGES — INDEX VERIFIED',
+   lines:[
+    {text:'[ 00:00:01 ] Request received: IMAGE DIRECTORY',type:'muted-line'},
+    {text:'[ 00:00:02 ] Establishing secure directory session...'},
+    {text:'[ 00:00:03 ] Scanning image registry...'},
+    {text:'[ 00:00:04 ] Validating image registry integrity...'},
+    {text:'[ 00:00:05 ] Checking file references and metadata...',type:'gold-line'},
+    {text:'[ COMPLETE ] IMAGE DIRECTORY LOADED'}
+   ]
+  },
+  video:{
+   filter:'video',
+   footnote:'> DIRECTORY: /IKY/MEDIA/VIDEOS — INDEX VERIFIED',
+   lines:[
+    {text:'[ 00:00:01 ] Request received: VIDEO DIRECTORY',type:'muted-line'},
+    {text:'[ 00:00:02 ] Establishing secure directory session...'},
+    {text:'[ 00:00:03 ] Scanning video registry...'},
+    {text:'[ 00:00:04 ] Validating video registry integrity...'},
+    {text:'[ 00:00:05 ] Checking media references and metadata...',type:'gold-line'},
+    {text:'[ COMPLETE ] VIDEO DIRECTORY LOADED'}
+   ]
+  }
+ };
+
+ const runDirectory=async(name)=>{
+  const sequence=sequences[name];
+  if(!sequence)return;
+  // Pressing SYSTEM again never resets its stream. Re-entry resumes from
+  // the saved console output and next log line instead of replaying boot text.
+  if(name==='archives' && activeDirectory==='archives' && systemStarted)return;
+  if(name==='archives' && !systemStarted)systemStarted=true;
+  activeDirectory=name;
+  const token=++runId;
+  filters.forEach(button=>{
+   button.classList.toggle('active',button.dataset.galleryFilter===name);
+   button.disabled=false;
+  });
+  // Starting a new directory increments runId, cancelling any previous typewriter/live stream.
+  await renderSequence({...sequence,token});
+  if(token===runId)filters.forEach(button=>button.disabled=false);
+ };
+
+ const showError=(item)=>{
+  const label=item.dataset.label||'UNKNOWN MEDIA';
+  const kind=(item.dataset.kind||'media').toUpperCase();
+  consolePanel.classList.add('is-error');
+  writeError([
+   {text:'[ REQUEST ] '+kind+' / '+label,type:'muted-line'},
+   {text:'[ CHECK ] Validating preview permission...'},
+   {text:'[ ERROR 0xA17F ] PREVIEW ACCESS DENIED',type:'error-line'},
+   {text:'[ SYSTEM ] Media preview is restricted for this session.',type:'error-line'},
+   {text:'[ STATUS ] Archive record preserved · No file was modified.',type:'gold-line'}
+  ]);
+  viewer.classList.add('open');
+  viewer.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+ };
+ const writeError=lines=>{
+  ++runId;
+  gallery.classList.remove('is-loading','system-live');
+  consolePanel.classList.remove('is-loading');
+  setProgress(0,'ACCESS BLOCKED');
+  output.replaceChildren();
+  lines.forEach((entry,index)=>{
+   const line=document.createElement('span');
+   line.className='line '+(entry.type||'');
+   line.textContent=entry.text;
+   line.style.animationDelay=(index*95)+'ms';
+   output.appendChild(line);
+  });
+  const caret=document.createElement('span');
+  caret.className='console-caret';
+  caret.setAttribute('aria-hidden','true');
+  output.appendChild(caret);
+  filters.forEach(button=>button.disabled=false);
+ };
+
+ filters.forEach(button=>button.addEventListener('click',()=>{
+  runDirectory(button.dataset.galleryFilter);
+ }));
+ grid.addEventListener('click',event=>{
+  const item=event.target.closest('.terminal-item');
+  if(!item)return;
+  showError(item);
+ });
+ viewer.querySelector('.viewer-close').addEventListener('click',close);
+ viewer.addEventListener('click',event=>{if(event.target===viewer)close();});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&viewer.classList.contains('open'))close();
+ });
+ runDirectory('archives');
 })();
 
 </script>
