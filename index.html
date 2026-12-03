@@ -1510,6 +1510,42 @@ html, body {
   filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.72))!important;
 }
 
+
+/* PHOTO IMMERSIVE VIEWER — fullscreen, zoom, pan and touch gestures */
+#terminalViewer.photo-view-mode{padding:0!important;background:#020604!important}
+#terminalViewer.photo-view-mode .viewer-frame{width:100%;height:100%;max-height:100dvh!important;max-height:100vh!important;border:0;border-radius:0;overflow:hidden;display:flex;flex-direction:column;background:#020604!important;box-shadow:none}
+#terminalViewer.photo-view-mode .viewer-terminal{display:none!important}
+#terminalViewer.photo-view-mode .viewer-close{position:absolute;top: max(12px,env(safe-area-inset-top));right:14px;margin:0;float:none;background:rgba(10,25,17,.82);backdrop-filter:blur(14px)}
+.viewer-image-tools{position:absolute;z-index:8;top:max(14px,env(safe-area-inset-top));left:14px;display:flex;gap:7px;align-items:center}
+.viewer-image-tools[hidden]{display:none!important}
+.viewer-image-tools button{min-width:40px;height:40px;padding:0 11px;border:1px solid #d7bd8370;border-radius:22px;background:rgba(10,25,17,.82);color:#f4e8c8;font:700 17px Manrope;backdrop-filter:blur(14px);cursor:pointer}
+.viewer-image-tools button[data-image-action="reset"]{min-width:58px;font:10px "DM Mono"}
+#terminalViewer.photo-view-mode .viewer-media-stage{flex:1;min-height:0;width:100%;height:auto;padding:64px 8px 52px;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;background:#020604}
+#terminalViewer.photo-view-mode .viewer-media-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0;box-shadow:none;transform-origin:center center;will-change:transform;touch-action:none;user-select:none;-webkit-user-drag:none}
+#terminalViewer.photo-view-mode .viewer-caption{position:absolute;bottom:0;left:0;right:0;padding:12px 16px max(12px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.78));border:0;color:#e4d5a8;font-size:9px}
+#terminalViewer.photo-view-mode .viewer-frame:fullscreen{width:100vw;height:100vh;max-height:none!important}
+@media(max-width:600px){.viewer-image-tools button{min-width:38px;height:38px}.viewer-image-tools{top:max(10px,env(safe-area-inset-top));left:10px;gap:5px}}
+
+/* Hide the floating identity-card artwork while media is being viewed. */
+body.media-viewer-open #card,
+body.media-viewer-open #badgeTether,
+body.media-viewer-open #badgeClip{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* VIDEO VIEWER — dedicated full-screen layout and controls */
+#terminalViewer{z-index:2147483647!important}
+#terminalViewer.video-view-mode{padding:0!important;background:#020604!important;place-items:stretch!important}
+#terminalViewer.video-view-mode .viewer-frame{width:100%!important;height:100%!important;max-height:100dvh!important;max-height:100vh!important;border:0!important;border-radius:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;background:#020604!important;box-shadow:none!important}
+#terminalViewer.video-view-mode .viewer-terminal{display:none!important}
+#terminalViewer.video-view-mode .viewer-close{position:fixed!important;top:max(12px,env(safe-area-inset-top))!important;right:14px!important;float:none!important;margin:0!important;z-index:2147483647!important;width:46px;height:46px;background:rgba(7,22,15,.94)!important;border:1px solid #e5d49c!important;box-shadow:0 4px 18px #0009}
+.viewer-video-tools{position:absolute;z-index:20;top:max(14px,env(safe-area-inset-top));left:14px}
+.viewer-video-tools[hidden]{display:none!important}
+.viewer-video-tools button{height:42px;padding:0 14px;border:1px solid #d7bd83aa;border-radius:24px;background:rgba(7,22,15,.94);color:#f4e8c8;font:700 10px "DM Mono";letter-spacing:.08em;cursor:pointer}
+#terminalViewer.video-view-mode .viewer-media-stage{flex:1!important;min-height:0!important;width:100%!important;height:auto!important;padding:68px 8px 42px!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#020604!important;touch-action:auto!important}
+#terminalViewer.video-view-mode .viewer-media-stage video{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important;background:#000!important}
+#terminalViewer.video-view-mode .viewer-caption{position:absolute!important;left:0;right:0;bottom:0;padding:10px 14px max(10px,env(safe-area-inset-bottom))!important;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8))!important;border:0!important;pointer-events:none}
+#terminalViewer:fullscreen{width:100vw!important;height:100vh!important}
+#terminalViewer:fullscreen .viewer-frame{width:100vw!important;height:100vh!important;max-height:none!important}
+@media(max-width:600px){.viewer-video-tools{top:max(10px,env(safe-area-inset-top));left:10px}.viewer-video-tools button{height:38px}}
 </style>
 <style>
 
@@ -1580,6 +1616,9 @@ html, body {
 }
 #terminalViewer .viewer-close{position:sticky;float:right;top:10px;margin:10px 10px -52px 0;right:auto;z-index:5;width:42px;height:42px;border:1px solid #e5d49c88;border-radius:50%;background:#07160fe8;color:#f4e8c8;font-size:23px;cursor:pointer}
 body.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+/* Hide the portfolio copyright footer while a photo/video preview is open. */
+body.media-viewer-open > footer{display:none!important;visibility:hidden!important;}
+
 html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!important}
 #terminalViewer.open{display:grid;animation:viewerFade .25s ease}
 #terminalViewer .viewer-frame{position:relative;width:min(100%,760px);max-height:88vh;border:1px solid #d96f6680;border-radius:16px;overflow:hidden;background:#06120d;box-shadow:0 25px 90px #000}
@@ -1786,6 +1825,15 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
   <div class="viewer-terminal" id="viewerTerminal">
    <div class="viewer-terminal-head">IKY SECURE MEDIA ARCHIVE <span>● LIVE</span></div>
    <div class="viewer-terminal-output" id="viewerTerminalOutput"><span class="console-caret" aria-hidden="true"></span></div>
+  </div>
+  <div class="viewer-image-tools" id="viewerImageTools" hidden aria-label="Kontrol foto">
+   <button type="button" data-image-action="zoom-out" aria-label="Perkecil">−</button>
+   <button type="button" data-image-action="reset" aria-label="Atur ulang zoom">100%</button>
+   <button type="button" data-image-action="zoom-in" aria-label="Perbesar">+</button>
+   <button type="button" data-image-action="fullscreen" aria-label="Layar penuh">⛶</button>
+  </div>
+  <div class="viewer-video-tools" id="viewerVideoTools" hidden aria-label="Kontrol video">
+   <button type="button" data-video-action="fullscreen" aria-label="Layar penuh video">⛶ LAYAR PENUH</button>
   </div>
   <div class="viewer-media-stage" id="viewerMediaStage" hidden></div>
   <div class="viewer-caption" id="viewerCaption">MEDIA PREVIEW · SECURE SESSION</div>
@@ -2093,7 +2141,7 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  if('IntersectionObserver' in window){
   const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');reveal.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
   document.querySelectorAll('.js-reveal').forEach(el=>reveal.observe(el));
-  const active=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){dock.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px',threshold:0});
+  const active=new IntersectionObserver(entries=>{if(window.__ikyMediaViewerOpen)return;entries.forEach(entry=>{if(entry.isIntersecting){dock.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-35% 0px -55% 0px',threshold:0});
   targets.forEach(el=>active.observe(el));
  }else{document.querySelectorAll('.js-reveal').forEach(el=>el.classList.add('is-visible'))}
  dock.forEach(a=>a.addEventListener('click',()=>{dock.forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
@@ -2152,6 +2200,8 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  const viewerOutput=document.getElementById('viewerTerminalOutput');
  const viewerStage=document.getElementById('viewerMediaStage');
  const viewerCaption=document.getElementById('viewerCaption');
+ const imageTools=document.getElementById('viewerImageTools');
+ const videoTools=document.getElementById('viewerVideoTools');
  const output=document.getElementById('archiveOutput');
  const consolePanel=document.getElementById('archiveConsole');
  const footnote=document.getElementById('archiveFootnote');
@@ -2185,8 +2235,20 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  const progressValue=processing.querySelector('.progress-value');
 
  let savedPageY=0;
+ let savedDockHref='#gallery';
+ let savedDockActive=[];
+ let pageLocked=false;
  const lockPage=()=>{
+  if(pageLocked)return;
+  pageLocked=true;
   savedPageY=window.scrollY||window.pageYOffset||0;
+  const activeDock=document.querySelector('.wave-dock a.active');
+  savedDockHref=activeDock?.getAttribute('href')||'#gallery';
+  savedDockActive=[...document.querySelectorAll('.wave-dock a')].map(a=>({
+   href:a.getAttribute('href'),
+   active:a.classList.contains('active')
+  }));
+  window.__ikyMediaViewerOpen=true;
   document.documentElement.classList.add('media-viewer-open');
   document.body.classList.add('media-viewer-open');
   document.body.style.position='fixed';
@@ -2196,6 +2258,8 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
   document.body.style.width='100%';
  };
  const unlockPage=()=>{
+  if(!pageLocked)return;
+  pageLocked=false;
   document.documentElement.classList.remove('media-viewer-open');
   document.body.classList.remove('media-viewer-open');
   document.body.style.position='';
@@ -2203,11 +2267,24 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
   document.body.style.left='';
   document.body.style.right='';
   document.body.style.width='';
-  window.scrollTo(0,savedPageY);
+  // Restore the exact page position after the browser has released the fixed body.
+  requestAnimationFrame(()=>{
+   window.scrollTo({top:savedPageY,left:0,behavior:'instant'});
+   const dockLinks=[...document.querySelectorAll('.wave-dock a')];
+   dockLinks.forEach(a=>a.classList.remove('active'));
+   const previousActive=dockLinks.find(a=>a.getAttribute('href')===savedDockHref);
+   const galleryLink=dockLinks.find(a=>a.getAttribute('href')==='#gallery');
+   const target=galleryLink||previousActive;
+   if(target)target.classList.add('active');
+   window.__ikyMediaViewerOpen=false;
+  });
  };
  const close=()=>{
   ++runId;
-  viewer.classList.remove('open');
+  viewer.classList.remove('open','photo-view-mode','video-view-mode');
+  imageTools.hidden=true;
+  videoTools.hidden=true;
+  if(document.fullscreenElement===viewer)document.exitFullscreen?.().catch(()=>{});
   viewer.setAttribute('aria-hidden','true');
   unlockPage();
  };
@@ -2374,6 +2451,9 @@ const showMedia=async(item)=>{
   viewerOutput.replaceChildren();
   viewerStage.replaceChildren();
   viewerStage.hidden=true;
+  imageTools.hidden=true;
+  videoTools.hidden=true;
+  viewer.classList.remove('photo-view-mode','video-view-mode');
   viewerCaption.textContent='MEDIA PREVIEW · SECURE SESSION';
   viewer.classList.add('open');
   viewer.setAttribute('aria-hidden','false');
@@ -2400,8 +2480,50 @@ const showMedia=async(item)=>{
   if(token!==runId||!viewer.classList.contains('open'))return;
   const media=kind==='video'?document.createElement('video'):document.createElement('img');
   media.src=src;
-  if(kind==='video'){media.controls=true;media.playsInline=true;media.preload='metadata';}
-  else{media.alt=label;media.loading='eager';}
+  if(kind==='video'){
+   media.controls=true;
+   media.playsInline=true;
+   media.preload='auto';
+   media.setAttribute('controlsList','nodownload');
+   media.setAttribute('aria-label',label);
+   viewer.classList.add('video-view-mode');
+   videoTools.hidden=false;
+   const fullButton=videoTools.querySelector('[data-video-action="fullscreen"]');
+   fullButton.onclick=async()=>{
+    try{
+     if(media.webkitEnterFullscreen){media.webkitEnterFullscreen();return;}
+     if(media.requestFullscreen){await media.requestFullscreen();}
+     else if(viewer.requestFullscreen){await viewer.requestFullscreen();}
+    }catch(error){
+     try{await viewer.requestFullscreen?.();}catch(_){}
+    }
+   };
+  }
+  else{
+   media.alt=label;media.loading='eager';media.draggable=false;
+   viewer.classList.add('photo-view-mode');
+   imageTools.hidden=false;
+   let scale=1, offsetX=0, offsetY=0, pointers=new Map(), startDistance=0, startScale=1, startX=0, startY=0;
+   const paint=()=>{media.style.transform=`translate(${offsetX}px,${offsetY}px) scale(${scale})`;const reset=imageTools.querySelector('[data-image-action="reset"]');if(reset)reset.textContent=Math.round(scale*100)+'%';};
+   const clampScale=value=>Math.max(1,Math.min(8,value));
+   const reset=()=>{scale=1;offsetX=0;offsetY=0;paint();};
+   imageTools.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+    const action=button.dataset.imageAction;
+    if(action==='zoom-in')scale=clampScale(scale*1.35);
+    if(action==='zoom-out')scale=clampScale(scale/1.35);
+    if(action==='reset')reset();
+    if(action==='fullscreen'){const target=viewer;if(!document.fullscreenElement){target.requestFullscreen?.().catch(()=>{});}else{document.exitFullscreen?.();}}
+    paint();
+   });
+   const distance=()=>{const pts=[...pointers.values()];return pts.length<2?0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);};
+   media.addEventListener('pointerdown',event=>{event.preventDefault();media.setPointerCapture?.(event.pointerId);pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});if(pointers.size===1){startX=event.clientX-offsetX;startY=event.clientY-offsetY;}else if(pointers.size===2){startDistance=distance();startScale=scale;}});
+   media.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId))return;const previous=pointers.get(event.pointerId);pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});if(pointers.size>=2){const d=distance();if(startDistance)scale=clampScale(startScale*d/startDistance);}else if(scale>1){offsetX=event.clientX-startX;offsetY=event.clientY-startY;}paint();});
+   const endPointer=event=>{pointers.delete(event.pointerId);if(pointers.size===1){const p=[...pointers.values()][0];startX=p.x-offsetX;startY=p.y-offsetY;}};
+   media.addEventListener('pointerup',endPointer);media.addEventListener('pointercancel',endPointer);
+   media.addEventListener('wheel',event=>{event.preventDefault();scale=clampScale(scale*(event.deltaY<0?1.15:1/1.15));paint();},{passive:false});
+   media.addEventListener('dblclick',event=>{event.preventDefault();if(scale>1)reset();else scale=2;paint();});
+   media.addEventListener('load',reset,{once:true});
+  }
   media.addEventListener('error',()=>{
    if(token!==runId)return;
    viewerStage.replaceChildren();const msg=document.createElement('p');
