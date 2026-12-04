@@ -1530,6 +1530,10 @@ html, body {
 body.media-viewer-open #card,
 body.media-viewer-open #badgeTether,
 body.media-viewer-open #badgeClip{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* Hide the fixed navigation brand (IDCARD pill) while a media preview is open. */
+body.media-viewer-open > nav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+/* Hide the bottom wave navigation while a photo or video is open. */
+body.media-viewer-open .wave-dock{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
 
 /* VIDEO VIEWER — dedicated full-screen layout and controls */
 #terminalViewer{z-index:2147483647!important}
@@ -1648,6 +1652,37 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
 @media(max-width:900px){.terminal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.terminal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.terminal-item{border-radius:11px}.terminal-gallery{padding:15px}.archive-console{padding:15px}.console-output{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.terminal-item{animation:none;opacity:1;transform:none}.terminal-item img,.terminal-item video{transition:none}.console-output .line{animation:none}.console-caret{animation:none}}
+
+/* CLOSE BUTTON FIX — keep X above the floating IDCARD/header on mobile browsers */
+#terminalViewer.open .viewer-close,
+#terminalViewer.photo-view-mode .viewer-close,
+#terminalViewer.video-view-mode .viewer-close{
+  position:fixed!important;
+  top:max(12px,env(safe-area-inset-top,12px))!important;
+  right:14px!important;
+  left:auto!important;
+  bottom:auto!important;
+  float:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:48px!important;
+  height:48px!important;
+  margin:0!important;
+  padding:0!important;
+  z-index:2147483647!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  color:#f7edcf!important;
+  background:rgba(4,18,12,.96)!important;
+  border:1.5px solid #e5d49c!important;
+  border-radius:50%!important;
+  box-shadow:0 4px 22px #000c,0 0 12px #d7bd8344!important;
+  font:400 32px/1 Arial,sans-serif!important;
+  cursor:pointer!important;
+}
+#terminalViewer.open .viewer-frame{isolation:isolate}
 </style>
 </head>
 <body>
@@ -1810,10 +1845,10 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
     <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-08.webp" data-label="PHOTO 008" style="--i:8"><span class="terminal-corner">IMG_008</span><img src="./gallery-photo-08.webp" alt="Galeri foto 08" loading="lazy"><span class="terminal-item-label">PHOTO_008<small>IMAGE FILE · WEBP</small></span></button>
     <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-09.webp" data-label="PHOTO 009" style="--i:9"><span class="terminal-corner">IMG_009</span><img src="./gallery-photo-09.webp" alt="Galeri foto 09" loading="lazy"><span class="terminal-item-label">PHOTO_009<small>IMAGE FILE · WEBP</small></span></button>
     <button class="terminal-item" type="button" data-kind="photo" data-src="./gallery-photo-10.webp" data-label="PHOTO 010" style="--i:10"><span class="terminal-corner">IMG_010</span><img src="./gallery-photo-10.webp" alt="Galeri foto 10" loading="lazy"><span class="terminal-item-label">PHOTO_010<small>IMAGE FILE · WEBP</small></span></button>
-    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-01.mp4" data-label="VIDEO 001" style="--i:11"><span class="terminal-corner">VID_001</span><video src="./gallery-video-01.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_001<small>VIDEO FILE · MP4</small></span></button>
-    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-02.mp4" data-label="VIDEO 002" style="--i:12"><span class="terminal-corner">VID_002</span><video src="./gallery-video-02.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_002<small>VIDEO FILE · MP4</small></span></button>
-    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-03.mp4" data-label="VIDEO 003" style="--i:13"><span class="terminal-corner">VID_003</span><video src="./gallery-video-03.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_003<small>VIDEO FILE · MP4</small></span></button>
-    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-04.mp4" data-label="VIDEO 004" style="--i:14"><span class="terminal-corner">VID_004</span><video src="./gallery-video-04.mp4" muted playsinline preload="metadata"></video><span class="terminal-item-label">VIDEO_004<small>VIDEO FILE · MP4</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-01.mp4" data-label="VIDEO 001" style="--i:11"><span class="terminal-corner">VID_001</span><img class="terminal-poster" src="./gallery-video-01-poster.jpg" alt="Pratinjau VIDEO 001" loading="lazy" decoding="async"><span class="terminal-item-label">VIDEO_001<small>VIDEO FILE · MP4</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-02.mp4" data-label="VIDEO 002" style="--i:12"><span class="terminal-corner">VID_002</span><img class="terminal-poster" src="./gallery-video-02-poster.jpg" alt="Pratinjau VIDEO 002" loading="lazy" decoding="async"><span class="terminal-item-label">VIDEO_002<small>VIDEO FILE · MP4</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-03.mp4" data-label="VIDEO 003" style="--i:13"><span class="terminal-corner">VID_003</span><img class="terminal-poster" src="./gallery-video-03-poster.jpg" alt="Pratinjau VIDEO 003" loading="lazy" decoding="async"><span class="terminal-item-label">VIDEO_003<small>VIDEO FILE · MP4</small></span></button>
+    <button class="terminal-item" type="button" data-kind="video" data-src="./gallery-video-04.mp4" data-label="VIDEO 004" style="--i:14"><span class="terminal-corner">VID_004</span><img class="terminal-poster" src="./gallery-video-04-poster.jpg" alt="Pratinjau VIDEO 004" loading="lazy" decoding="async"><span class="terminal-item-label">VIDEO_004<small>VIDEO FILE · MP4</small></span></button>
    </div>
    <div class="terminal-empty-note" id="archiveFootnote">> DIRECTORY: /IKY/ARCHIVES — INDEX VERIFIED · LOCAL MEDIA REFERENCES REGISTERED</div>
   </div>
@@ -2279,12 +2314,23 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
    window.__ikyMediaViewerOpen=false;
   });
  };
+ const stopViewerVideo=()=>{
+  // Explicitly stop playback before the viewer is hidden or its media node is removed.
+  viewerStage.querySelectorAll('video').forEach(video=>{
+   video.pause();
+   try{video.currentTime=0;}catch(_){}
+   video.removeAttribute('src');
+   video.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));
+   video.load();
+  });
+ };
  const close=()=>{
   ++runId;
+  stopViewerVideo();
   viewer.classList.remove('open','photo-view-mode','video-view-mode');
   imageTools.hidden=true;
   videoTools.hidden=true;
-  if(document.fullscreenElement===viewer)document.exitFullscreen?.().catch(()=>{});
+  if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
   viewer.setAttribute('aria-hidden','true');
   unlockPage();
  };
@@ -2448,6 +2494,7 @@ const showMedia=async(item)=>{
   const src=item.dataset.src;
   if(!src)return;
   const token=++runId;
+  stopViewerVideo();
   viewerOutput.replaceChildren();
   viewerStage.replaceChildren();
   viewerStage.hidden=true;
@@ -2481,6 +2528,9 @@ const showMedia=async(item)=>{
   const media=kind==='video'?document.createElement('video'):document.createElement('img');
   media.src=src;
   if(kind==='video'){
+   const thumbnail=item.querySelector('.terminal-poster');
+   if(thumbnail && thumbnail.currentSrc) media.poster=thumbnail.currentSrc;
+   else if(thumbnail && thumbnail.src) media.poster=thumbnail.src;
    media.controls=true;
    media.playsInline=true;
    media.preload='auto';
