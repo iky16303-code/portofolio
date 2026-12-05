@@ -2042,15 +2042,15 @@ function animateCard(now){
  if(Math.abs(foldTarget-lanyardFold)<.001)lanyardFold=foldTarget;
  if(!dragging&&!reducedMotion){
   // Elastic recoil: the displaced badge accelerates back like a stretched rubber band.
-  const springX=.026,springY=.031,dampingX=Math.pow(.982,dt),dampingY=Math.pow(.988,dt);
+  const springX=.023,springY=.027,dampingX=Math.pow(.955,dt),dampingY=Math.pow(.962,dt);
   velX+=(-cardX*springX)*dt;velY+=(-cardY*springY)*dt;
   velX*=dampingX;velY*=dampingY;
   cardX+=velX*dt;cardY+=velY*dt;
   // Pendulum rotation is driven by lateral motion and gradually settles.
-  yawVelocity+=(-yaw*.018+velX*.035)*dt;
-  pitchVelocity+=(-pitch*.022-velY*.018)*dt;
-  rollVelocity+=(-roll*.026+velX*.018)*dt;
-  yawVelocity*=Math.pow(.963,dt);pitchVelocity*=Math.pow(.958,dt);rollVelocity*=Math.pow(.945,dt);
+  yawVelocity+=(-yaw*.016+velX*.026)*dt;
+  pitchVelocity+=(-pitch*.019-velY*.014)*dt;
+  rollVelocity+=(-roll*.022+velX*.013)*dt;
+  yawVelocity*=Math.pow(.935,dt);pitchVelocity*=Math.pow(.94,dt);rollVelocity*=Math.pow(.93,dt);
   yaw+=yawVelocity*dt;pitch+=pitchVelocity*dt;roll+=rollVelocity*dt;
   if(Math.abs(cardX)<.08&&Math.abs(velX)<.04)cardX=velX=0;
   if(Math.abs(cardY)<.08&&Math.abs(velY)<.04)cardY=velY=0;
@@ -2101,12 +2101,12 @@ function finishDrag(e){
   if(!flipLock){flipLock=true;toggleCardFlip();setTimeout(()=>flipLock=false,700)}
  }else{
   // Release impulse + elastic recoil makes the card spring back and overshoot naturally.
-  velX=clamp(pointerVX*.72,-15,15);
-  velY=clamp(pointerVY*.82,-18,18);
-  if(Math.abs(cardY)>10)velY+=Math.sign(-cardY)*Math.min(5,Math.abs(cardY)*.035);
-  yawVelocity=clamp(pointerVX*.30,-6,6);
-  pitchVelocity=clamp(-pointerVY*.12,-3.5,3.5);
-  rollVelocity=clamp(pointerVX*.10,-2.5,2.5);
+  velX=clamp(pointerVX*.48,-9,9);
+  velY=clamp(pointerVY*.52,-10,10);
+  if(Math.abs(cardY)>10)velY+=Math.sign(-cardY)*Math.min(3.2,Math.abs(cardY)*.025);
+  yawVelocity=clamp(pointerVX*.18,-3.5,3.5);
+  pitchVelocity=clamp(-pointerVY*.075,-1.8,1.8);
+  rollVelocity=clamp(pointerVX*.055,-1.3,1.3);
  }
 }
 card.addEventListener('pointerup',finishDrag);card.addEventListener('pointercancel',finishDrag);
