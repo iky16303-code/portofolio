@@ -1550,29 +1550,6 @@ body.media-viewer-open .wave-dock{display:none!important;visibility:hidden!impor
 #terminalViewer:fullscreen{width:100vw!important;height:100vh!important}
 #terminalViewer:fullscreen .viewer-frame{width:100vw!important;height:100vh!important;max-height:none!important}
 @media(max-width:600px){.viewer-video-tools{top:max(10px,env(safe-area-inset-top));left:10px}.viewer-video-tools button{height:38px}}
-
-/* ===== IKY 3D LANYARD UPGRADE ===== */
-#badgeTether,#badgeClip,#card{display:none!important}
-#lanyard3d-root{
- position:absolute!important;inset:0!important;z-index:8!important;
- width:100%;height:100%;min-height:480px;overflow:visible;
-}
-#lanyard3d-root .lanyard{width:100%;height:100%;overflow:visible}
-#lanyard3d-root .lanyard-canvas{
- display:block;width:100%;height:100%;touch-action:pan-y;
-}
-@media(max-width:700px){
- #stage.id-stage{height:570px!important;min-height:570px!important}
- #lanyard3d-root{min-height:500px}
-}
-@media(max-width:420px){
- #stage.id-stage{height:535px!important;min-height:535px!important}
- #lanyard3d-root{min-height:480px}
-}
-@media(prefers-reduced-motion:reduce){
- #lanyard3d-root .lanyard-canvas{touch-action:pan-y}
-}
-
 </style>
 <style>
 
@@ -1725,7 +1702,6 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
  <div class="hero-copy"><div class="eyebrow">Portfolio / 2026 — Risqie Kamal</div><h1>Build ideas.<br><span class="gradient">Make impact.</span></h1><p>Saya <b>Risqie Kamal</b>, dikenal sebagai <b>IKY</b> — pelajar SMA dan pengembang digital yang senang mengubah ide menjadi website, aplikasi, bot, serta pengalaman interaktif.</p><div class="hero-actions"><a class="btn primary" href="#work">Explore my work ↘</a><a class="btn" href="#about">Discover IKY</a></div><div class="hero-note"><span>CODE & CREATE</span><span>RUN • BUILD • REPEAT</span><span>ESTIMATED 14.11.2026</span></div></div>
  <div class="id-stage" id="stage" aria-label="Kartu identitas IKY yang dapat ditarik dan dibalik">
   <div class="stage-glow"></div>
-  <div id="lanyard3d-root" aria-label="Kartu identitas 3D interaktif"></div>
   <svg class="badge-tether" id="badgeTether" aria-hidden="true">
    <defs>
     <linearGradient id="nylonGradient" x1="0" y1="0" x2="1" y2="0">
@@ -2137,7 +2113,7 @@ card.addEventListener('pointerup',finishDrag);card.addEventListener('pointercanc
 card.addEventListener('lostpointercapture',()=>{if(dragging)finishDrag()});
 card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCardFlip()}});
 window.addEventListener('resize',placeCard);
-placeCard();
+placeCard();requestAnimationFrame(animateCard);
 const phrases=['Saya suka coding, membuat website, aplikasi, dan bot.','Saya menikmati running, coding, dan fishing.','Saya percaya ide hebat tumbuh dari rasa ingin tahu.'];
 let pi=0,ci=0,deleting=false;const typed=document.getElementById('typed');
 function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&ci<s.length){ci++;setTimeout(type,45)}else if(!deleting){deleting=true;setTimeout(type,1500)}else if(ci>0){ci--;setTimeout(type,22)}else{deleting=false;pi=(pi+1)%phrases.length;setTimeout(type,300)}}type();
@@ -2630,5 +2606,4 @@ const showMedia=async(item)=>{
 })();
 
 </script>
-<script type="module" src="./src/main.jsx"></script>
 </body></html>
