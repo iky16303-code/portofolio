@@ -227,13 +227,17 @@ footer{color:#a4b09f!important}
 nav{background:linear-gradient(130deg,rgba(221,250,236,.13),rgba(12,38,27,.48) 48%,rgba(211,239,228,.09))!important;border:1px solid rgba(232,255,244,.28)!important;border-radius:999px!important;box-shadow:0 15px 48px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.32),inset 0 -1px rgba(190,235,218,.10),0 0 26px rgba(148,221,195,.07)!important;backdrop-filter:blur(28px) saturate(155%)!important}
 .wave-dock{background:linear-gradient(145deg,rgba(221,250,239,.17),rgba(7,27,20,.60) 48%,rgba(201,239,222,.11))!important;border:1px solid rgba(233,255,246,.34)!important;border-radius:36px!important;box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.38),inset 0 -1px rgba(191,239,218,.12),0 0 30px rgba(155,230,205,.10)!important;backdrop-filter:blur(30px) saturate(165%)!important}
 .wave-dock a{border:1px solid transparent}.wave-dock a:hover{background:rgba(229,255,244,.13);border-color:rgba(255,255,255,.2)}.wave-dock a.active{color:#f2fff7!important;background:linear-gradient(145deg,rgba(232,255,246,.32),rgba(145,207,174,.16))!important;border:1px solid rgba(241,255,248,.48)!important;box-shadow:inset 0 1px rgba(255,255,255,.5),0 6px 24px rgba(142,220,186,.16)!important}
-.sound-orb{position:fixed;z-index:60;right:22px;bottom:102px;width:67px;height:67px;border-radius:50%;border:1px solid rgba(244,255,249,.58);padding:5px;color:#f4fff8;cursor:pointer;background:linear-gradient(145deg,rgba(240,255,248,.28),rgba(83,142,117,.12) 45%,rgba(6,28,20,.68));box-shadow:0 12px 36px rgba(0,0,0,.34),inset 0 2px 5px rgba(255,255,255,.38),inset 0 -5px 12px rgba(7,22,16,.32),0 0 25px rgba(165,239,205,.13);backdrop-filter:blur(20px) saturate(150%);display:grid;place-items:center;transition:transform .3s,box-shadow .3s}
-.sound-orb:before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(222,255,239,.20);animation:orbPulse 3.2s ease-out infinite}.sound-orb:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 17px 42px rgba(0,0,0,.4),inset 0 2px 5px rgba(255,255,255,.4),0 0 32px rgba(165,239,205,.22)}
+.sound-orb{position:fixed;z-index:60;right:22px;bottom:102px;width:67px;height:67px;border-radius:50%;border:1px solid rgba(244,255,249,.58);padding:5px;color:#f4fff8;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(145deg,rgba(240,255,248,.28),rgba(83,142,117,.12) 45%,rgba(6,28,20,.68));box-shadow:0 12px 36px rgba(0,0,0,.34),inset 0 2px 5px rgba(255,255,255,.38),inset 0 -5px 12px rgba(7,22,16,.32),0 0 25px rgba(165,239,205,.13);backdrop-filter:blur(20px) saturate(150%);display:grid;place-items:center;transition:box-shadow .3s}
+.sound-orb:before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(222,255,239,.20);animation:orbPulse 3.2s ease-out infinite}.sound-orb:hover{box-shadow:0 17px 42px rgba(0,0,0,.4),inset 0 2px 5px rgba(255,255,255,.4),0 0 32px rgba(165,239,205,.22)}.sound-orb.dragging{cursor:grabbing;transition:none;transform:scale(1.04);box-shadow:0 18px 46px rgba(0,0,0,.46),0 0 34px rgba(165,239,205,.28)}
 .sound-orb-core{width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.25),rgba(192,235,214,.07) 40%,rgba(10,35,24,.24));box-shadow:inset 0 1px rgba(255,255,255,.38)}.sound-icon{font-size:22px;line-height:1;text-shadow:0 0 12px rgba(212,255,230,.6)}.sound-bars{height:9px;display:flex;align-items:center;gap:2px}.sound-bars i{width:2px;height:3px;border-radius:3px;background:#d8f5df}.sound-bars i:nth-child(2){height:6px}.sound-bars i:nth-child(3){height:4px}.sound-label{position:absolute;top:calc(100% + 9px);font:8px "DM Mono",monospace;letter-spacing:.14em;white-space:nowrap;color:#d6e9dc;text-shadow:0 2px 8px #000}
 .sound-orb.playing{border-color:rgba(217,255,230,.82);box-shadow:0 12px 36px rgba(0,0,0,.34),inset 0 2px 5px rgba(255,255,255,.38),0 0 32px rgba(148,239,187,.30)}.sound-orb.playing .sound-bars i{animation:soundWave .72s ease-in-out infinite alternate}.sound-orb.playing .sound-bars i:nth-child(2){animation-delay:-.3s}.sound-orb.playing .sound-bars i:nth-child(3){animation-delay:-.5s}.sound-orb.playing .sound-bars i:nth-child(4){animation-delay:-.15s}
 @keyframes soundWave{to{height:9px}}@keyframes orbPulse{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.28);opacity:0}}
 @media(max-width:700px){.sound-orb{width:59px;height:59px;right:14px;bottom:105px}.bubble-atmosphere i:nth-child(1){width:125px;height:125px}.bubble-atmosphere i:nth-child(5){width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){.bubble-atmosphere i,.sound-orb:before,.sound-orb.playing .sound-bars i{animation:none!important}}
+.sound-picker{position:fixed;z-index:100;right:18px;bottom:185px;width:min(340px,calc(100vw - 28px));max-height:min(68vh,560px);overflow:auto;padding:18px;border:1px solid rgba(224,255,238,.34);border-radius:22px;color:#eff9ef;background:linear-gradient(145deg,rgba(14,39,27,.97),rgba(4,18,13,.97));box-shadow:0 22px 70px #0009,inset 0 1px #ffffff22;backdrop-filter:blur(24px) saturate(150%)}
+.sound-picker[hidden]{display:none!important}.sound-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.sound-picker-head small{font:9px 'DM Mono',monospace;letter-spacing:.16em;color:#d7bd83}.sound-picker-head h3{margin:4px 0 12px;font-size:22px;color:#f4f1e8}.sound-picker-close{width:32px;height:32px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;font-size:23px;line-height:1;cursor:pointer}.sound-toggle-play{width:100%;margin:0 0 12px;padding:10px;border:1px solid #d7bd8370;border-radius:11px;background:#d7bd8320;color:#f5ebcf;font-weight:700;cursor:pointer}.sound-now{padding:10px 12px;margin:2px 0 12px;border-radius:12px;background:#d7bd8320;border:1px solid #d7bd8355;font-size:12px;color:#f3e6c2}.sound-playlist{display:grid;gap:8px}.sound-track{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;text-align:left;border:1px solid #ffffff20;border-radius:12px;background:#ffffff09;color:#eaf4eb;cursor:pointer}.sound-track.active{border-color:#d7bd83;background:#d7bd8320}.sound-track .track-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}.sound-track .track-state{font:9px 'DM Mono',monospace;color:#d7bd83}
+@media(max-width:700px){.sound-picker{right:12px;bottom:178px;width:min(330px,calc(100vw - 24px));padding:15px}}
+
 
 
 /* REALISTIC VVIP LANYARD + MACHINED METAL CONNECTOR */
@@ -1727,6 +1731,13 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
 <div class="bubble-atmosphere" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <audio id="ambientMusic" src="./musik.mp3" loop preload="none"></audio>
 <button class="sound-orb" id="soundOrb" type="button" aria-label="Putar musik latar" aria-pressed="false"><span class="sound-orb-core"><span class="sound-icon">♫</span><span class="sound-bars"><i></i><i></i><i></i><i></i></span></span><span class="sound-label">SOUND OFF</span></button>
+<div class="sound-picker" id="soundPicker" hidden role="dialog" aria-label="Pemilih musik">
+ <div class="sound-picker-head"><div><small>IKY AUDIO PLAYER</small><h3>Pilih musik</h3></div><button type="button" class="sound-picker-close" id="soundPickerClose" aria-label="Tutup">×</button></div>
+ <div class="sound-now" id="soundNow">♫ &nbsp; Musik pilihan IKY</div>
+ <button type="button" class="sound-toggle-play" id="soundTogglePlay">▶ Putar musik</button>
+ <div class="sound-playlist" id="soundPlaylist"></div>
+
+</div>
 <div id="loader"><div class="load-inner"><div class="load-mark">PROCES DATA</div><div class="load-line"><i></i></div><div class="load-caption">Initializing creative universe · 2026</div></div></div>
 <nav><a class="brand" href="#home">ID<span>CARD</span></a><div class="navlinks"><a href="#about">Tentang</a><a href="#work">Karya</a><a href="#achievement">Pencapaian</a><a href="#contact">Kontak</a></div><a class="nav-cta" href="#contact">Let's connect ↗</a></nav>
 <main>
@@ -1756,7 +1767,7 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
  </div></div></section>
 <section id="achievement"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Milestone</div><h2>Progress is an <span class="gradient">achievement.</span></h2></div><p>Satu pencapaian personal yang merangkum semangat eksplorasi dan proses belajar.</p></div><div class="achievement"><div class="award-art glass"><video class="milestone-video" src="./milestone-video.mp4" autoplay muted loop playsinline preload="none" aria-label="Video artwork Milestone IKY"></video></div><div class="award-copy glass"><div class="award-label">PERSONAL TECH MILESTONE · 2026</div><h3>Independent Digital Builder</h3><p>Mengembangkan berbagai prototipe digital secara mandiri, termasuk bot WhatsApp modular serta eksperimen edukasi keamanan digital. Pencapaian ini menjadi bukti proses belajar, rasa ingin tahu, dan keberanian mencoba teknologi baru — bukan klaim penghargaan atau sertifikasi resmi dari lembaga tertentu.</p><span class="tag">SELF-DOCUMENTED MILESTONE</span></div></div></div></section>
 <section id="education"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / Education</div><h2>Where I <span class="gradient">learn.</span></h2></div></div><div class="education glass"><img src="./school-logo.jpg" alt="Logo SMAN 1 Kapuas Murung"><div><h3>SMAN 1 KAPUAS MURUNG</h3><p>Siswa kelas XII · Perjalanan belajar, bertumbuh, dan mengembangkan kreativitas di bidang teknologi.</p></div></div></div></section>
-<section id="music"><div class="wrap"><div class="music-box glass"><div><div class="eyebrow">05 / Personal Soundtrack</div><h3>Your vibe. Your <span class="gradient">sound.</span></h3><p>Musik pilihan pribadi IKY. Gunakan tombol gelembung musik yang mengambang untuk memutar atau menghentikan soundtrack. Musik akan berulang selama halaman dibuka.</p><span class="tag">PERSONAL AUDIO · LOOP ENABLED</span></div><div class="track-list"><div class="track"><span>♫&nbsp; Musik pilihan IKY</span><strong>MP3 · LOOP</strong></div><p style="margin:0">Jika browser memblokir autoplay, sentuh layar sekali atau tekan tombol musik mengambang untuk mulai mendengarkan.</p></div></div></div></section>
+<section id="music"><div class="wrap"><div class="music-box glass"><div><div class="eyebrow">05 / Personal Soundtrack</div><h3>Your vibe. Your <span class="gradient">sound.</span></h3><p>Pilih salah satu dari empat soundtrack IKY melalui tombol musik yang mengambang. Setiap musik akan berulang selama halaman dibuka.</p><span class="tag">PERSONAL AUDIO · LOOP ENABLED</span></div><div class="track-list"><div class="track"><span>♫&nbsp; MUSIK PERTAMA</span><strong>musik.mp3</strong></div><div class="track"><span>♫&nbsp; MUSIK DUA</span><strong>musik1.mp3</strong></div><div class="track"><span>♫&nbsp; MUSIK TIGA</span><strong>musik2.mp3</strong></div><div class="track"><span>♫&nbsp; MUSIK EMPAT</span><strong>musik3.mp3</strong></div><p style="margin:0">Jika browser memblokir autoplay, sentuh layar sekali atau tekan tombol musik mengambang untuk mulai mendengarkan.</p></div></div></div></section>
 <section id="contact"><div class="wrap"><div class="contact glass"><div class="eyebrow">06 / Get in touch</div><h2>Let’s create<br><span class="gradient">something great.</span></h2><p>Terbuka untuk berbagi ide, belajar bersama, dan kolaborasi positif.</p><div class="socials"><a href="https://www.instagram.com/rootuser_0266/" target="_blank" rel="noopener">◎ Instagram · @rootuser_0266</a><a href="https://github.com/iky1603-code" target="_blank" rel="noopener">⌘ GitHub · iky1603-code</a></div></div></div></section>
 
 <section id="gallery">
@@ -1918,48 +1929,39 @@ function type(){let s=phrases[pi];typed.textContent=s.slice(0,ci);if(!deleting&&
  dock.forEach(a=>a.addEventListener('click',()=>{dock.forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
 })();
 
-// Ambient soundtrack: stronger playback level with gentle peak control
+// IKY SOUND PLAYER — playlist picker + draggable floating control
 (()=>{
  const audio=document.getElementById('ambientMusic'),orb=document.getElementById('soundOrb');
- if(!audio||!orb)return;
+ const panel=document.getElementById('soundPicker'),closeBtn=document.getElementById('soundPickerClose');
+ const playlistEl=document.getElementById('soundPlaylist'),nowEl=document.getElementById('soundNow'),togglePlay=document.getElementById('soundTogglePlay');
+ if(!audio||!orb||!panel)return;
  audio.volume=1;
+ const baseTracks=[
+  {name:'MUSIK PERTAMA',url:'./musik.mp3'},
+  {name:'MUSIK DUA',url:'./musik1.mp3'},
+  {name:'MUSIK TIGA',url:'./musik2.mp3'},
+  {name:'MUSIK EMPAT',url:'./musik3.mp3'}
+ ];
+ const tracks=baseTracks.slice();
+ let currentUrl=audio.getAttribute('src')||baseTracks[0].url;
  let audioContext=null,mediaSource=null,levelBoost=null,peakControl=null;
- const prepareLouderAudio=async()=>{
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)return;
-  try{
-   if(!audioContext){
-    audioContext=new AudioContextClass();
-    mediaSource=audioContext.createMediaElementSource(audio);
-    peakControl=audioContext.createDynamicsCompressor();
-    peakControl.threshold.value=-9;
-    peakControl.knee.value=12;
-    peakControl.ratio.value=3;
-    peakControl.attack.value=.004;
-    peakControl.release.value=.24;
-    levelBoost=audioContext.createGain();
-    levelBoost.gain.value=1.35;
-    mediaSource.connect(peakControl);
-    peakControl.connect(levelBoost);
-    levelBoost.connect(audioContext.destination);
-   }
-   if(audioContext.state==='suspended')await audioContext.resume();
-  }catch(error){
-   audio.volume=1;
-  }
- };
- const paint=()=>{const on=!audio.paused;orb.classList.toggle('playing',on);orb.setAttribute('aria-pressed',String(on));orb.setAttribute('aria-label',on?'Matikan musik latar':'Putar musik latar');orb.querySelector('.sound-label').textContent=on?'SOUND ON':'SOUND OFF'};
- const play=async()=>{await prepareLouderAudio();return audio.play().then(paint).catch(paint)};
- orb.addEventListener('click',()=>{if(audio.paused)play();else{audio.pause();paint()}});
- audio.addEventListener('play',paint);audio.addEventListener('pause',paint);
- window.addEventListener('pointerdown',()=>{if(audio.paused)play()},{once:true,passive:true});
- window.addEventListener('keydown',()=>{if(audio.paused)play()},{once:true});
- // Stop soundtrack whenever the visitor leaves this page or it becomes inactive.
- const stopWhenLeaving=()=>{if(!audio.paused){audio.pause();audio.currentTime=0;}paint()};
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWhenLeaving();else paint()});
- window.addEventListener('pagehide',stopWhenLeaving);
- window.addEventListener('freeze',stopWhenLeaving);
- play();
+ const prepareAudio=async()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(!audioContext){audioContext=new C();mediaSource=audioContext.createMediaElementSource(audio);peakControl=audioContext.createDynamicsCompressor();peakControl.threshold.value=-9;peakControl.knee.value=12;peakControl.ratio.value=3;peakControl.attack.value=.004;peakControl.release.value=.24;levelBoost=audioContext.createGain();levelBoost.gain.value=1.35;mediaSource.connect(peakControl);peakControl.connect(levelBoost);levelBoost.connect(audioContext.destination)}if(audioContext.state==='suspended')await audioContext.resume()}catch(e){audio.volume=1}};
+ const paint=()=>{const on=!audio.paused;orb.classList.toggle('playing',on);orb.setAttribute('aria-pressed',String(on));orb.setAttribute('aria-label','Buka pilihan musik');orb.querySelector('.sound-label').textContent=on?'SOUND ON':'SOUND OFF';nowEl.textContent='♫  '+(tracks.find(t=>t.url===currentUrl)?.name||'MUSIK PERTAMA')+(on?' · SEDANG DIPUTAR':' · DIJEDA');togglePlay.textContent=on?'Ⅱ Jeda musik':'▶ Putar musik';renderTracks()};
+ const renderTracks=()=>{playlistEl.replaceChildren();tracks.forEach(track=>{const b=document.createElement('button');b.type='button';b.className='sound-track'+(track.url===currentUrl?' active':'');const name=document.createElement('span');name.className='track-name';name.textContent=track.name;const state=document.createElement('span');state.className='track-state';state.textContent=track.url===currentUrl?(audio.paused?'DIPILIH':'PLAYING'):'PUTAR';b.append(name,state);b.addEventListener('click',async()=>{if(currentUrl!==track.url){audio.pause();audio.src=track.url;audio.load();currentUrl=track.url}await prepareAudio();audio.play().then(paint).catch(paint)});playlistEl.append(b)})};
+ const openPanel=()=>{panel.hidden=false;paint()};const closePanel=()=>{panel.hidden=true};
+ orb.addEventListener('click',()=>{if(suppressClick)return;openPanel()});closeBtn.addEventListener('click',closePanel);togglePlay.addEventListener('click',async()=>{if(audio.paused){await prepareAudio();audio.play().then(paint).catch(paint)}else{audio.pause();paint()}});
+ document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&e.target!==orb&&!orb.contains(e.target))closePanel()});
+ audio.addEventListener('play',paint);audio.addEventListener('pause',paint);audio.addEventListener('error',()=>{nowEl.textContent='Musik gagal dimuat. Periksa tautan file audio.';paint()});
+ // Drag the floating sound button with touch or mouse.
+ let drag=null,suppressClick=false;const clamp=(v,min,max)=>Math.min(Math.max(v,min),Math.max(min,max));
+ const savePosition=()=>{try{localStorage.setItem('ikySoundOrbPosition',JSON.stringify({left:parseFloat(orb.style.left),top:parseFloat(orb.style.top)}))}catch(e){}};
+ try{const saved=JSON.parse(localStorage.getItem('ikySoundOrbPosition')||'null');if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){const r=orb.getBoundingClientRect();orb.style.left=clamp(saved.left,0,innerWidth-r.width)+'px';orb.style.top=clamp(saved.top,0,innerHeight-r.height)+'px';orb.style.right='auto';orb.style.bottom='auto'}}catch(e){}
+ orb.addEventListener('pointerdown',event=>{if(event.button!==undefined&&event.button!==0)return;const r=orb.getBoundingClientRect();drag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:r.left,top:r.top,moved:false};try{orb.setPointerCapture(event.pointerId)}catch(e){}});
+ orb.addEventListener('pointermove',event=>{if(!drag||event.pointerId!==drag.pointerId)return;const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;orb.classList.add('dragging');orb.style.left=drag.left+'px';orb.style.top=drag.top+'px';orb.style.right='auto';orb.style.bottom='auto'}if(drag.moved){const r=orb.getBoundingClientRect();orb.style.left=clamp(drag.left+dx,0,innerWidth-r.width)+'px';orb.style.top=clamp(drag.top+dy,0,innerHeight-r.height)+'px';event.preventDefault()}});
+ const finishDrag=e=>{if(!drag||e.pointerId!==drag.pointerId)return;if(drag.moved){suppressClick=true;savePosition();setTimeout(()=>{suppressClick=false},400)}drag=null;orb.classList.remove('dragging')};orb.addEventListener('pointerup',finishDrag);orb.addEventListener('pointercancel',finishDrag);
+ window.addEventListener('resize',()=>{if(!orb.style.left)return;const r=orb.getBoundingClientRect();orb.style.left=clamp(r.left,0,innerWidth-r.width)+'px';orb.style.top=clamp(r.top,0,innerHeight-r.height)+'px';savePosition()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.pause();audio.currentTime=0;paint()}});window.addEventListener('pagehide',()=>{audio.pause();audio.currentTime=0});
+ renderTracks();paint();
 })();
 
 
