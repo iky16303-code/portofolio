@@ -1,8 +1,7 @@
-IKY VVIP VIDEO UPGRADE
+" IKY VVIP PROFESIONAL UPGRADE "
 
-Upload these three files together to the same GitHub Pages folder/root:
-- index.html
-- background-video.mp4 (video pertama: latar belakang)
-- milestone-video.mp4 (video kedua: visual bagian Milestone, menggantikan ikon bintang)
+NGAPAIN BUKA GITHUB REPOSITORY SAYA KAK?
+PENGEN JUGA YAA HEHE
 
-Pastikan nama file tidak diubah. Video memakai autoplay + muted + loop + playsinline.
+KALO MO CLONE, IZIN DULU KE SAYA YA.
+INI HAK CIPTA LOH😁✌🏼
