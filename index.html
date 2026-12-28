@@ -1963,7 +1963,16 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
 .game-grid .game-feature-eternal .game-art-title p{max-width:34ch}
 
 </style>
-</head>
+<style>
+.pixelcore-intro{grid-column:1/-1;min-height:0!important}
+.pixelcore-note{margin-top:14px!important;max-width:850px}
+.pixelcore-demo{min-height:0!important}
+.pixelcore-frame{position:relative;z-index:1;margin:14px 0 12px;overflow:hidden;border-radius:12px;background:#070b13;border:1px solid #ffffff18;aspect-ratio:16/9}
+.pixelcore-frame iframe{display:block;width:100%;height:100%;border:0;background:#070b13}
+.pixelcore-demo h3{margin:10px 0 8px!important}
+.pixelcore-open{position:relative;z-index:2;display:inline-block;margin-top:14px;color:#8bdcf2;font:9px "DM Mono",monospace;letter-spacing:.08em;text-decoration:none;border:1px solid #83dce544;border-radius:20px;padding:8px 10px}
+.pixelcore-open:hover{background:#83dce51a}
+</style></head>
 <body>
 <div id="loader" aria-label="Memuat website" role="status">
  <div class="iky-load-card">
@@ -2021,6 +2030,17 @@ html.media-viewer-open{overflow:hidden!important;overscroll-behavior:none!import
  <article class="project glass"><span class="num">PROJECT / 06</span><div class="project-media"><img src="./project-06-whatsapp-bot.webp" alt="Konsep antarmuka WhatsApp bot" loading="eager" decoding="async"></div><h3>WhatsApp Bot</h3><p>Pengembangan bot modular dan otomasi percakapan untuk kebutuhan uji coba dan produktivitas.</p><span class="tag">AUTOMATION</span></article>
  <article class="project glass"><span class="num">PROJECT / 07</span><div class="project-media"><img src="./project-07-security-awareness.webp" alt="Dashboard edukasi keamanan digital" loading="eager" decoding="async"></div><h3>Security Awareness Lab</h3><p>Simulasi edukasi keamanan web untuk memahami risiko phishing dan pentingnya perlindungan akun.</p><span class="tag">CYBER AWARENESS</span></article>
  <article class="project glass"><span class="num">PROJECT / 08</span><div class="project-media"><img src="./project-08-topup-platform.webp" alt="Konsep storefront platform top-up" loading="eager" decoding="async"></div><h3>Top-up Platform</h3><p>Konsep layanan top-up berbasis aplikasi dan web dengan fokus pada alur pengguna.</p><span class="tag">APP & WEB</span></article>
+
+ <article class="project glass pixelcore-intro">
+  <span class="num">PROJECT / 09 · PIXELCORE</span>
+  <h3>Pixelcore — Living Pixel Art</h3>
+  <p>Integrasi tiga contoh animasi interaktif resmi dari paket Pixelcore. Setiap demo berjalan menggunakan engine WebGL2 Pixelcore, bukan animasi pengganti.</p>
+  <span class="tag">WEBGL2 · PIXEL ANIMATION · REAL-TIME</span>
+  <p class="pixelcore-note">Saya memasukkan eksperimen ini untuk mengeksplorasi bagaimana sistem pencahayaan, material, kedalaman, dan gerakan dapat membentuk dunia pixel art yang terasa hidup. Kumpulan demo ini menjadi dokumentasi eksplorasi teknis sekaligus ruang untuk mempelajari pendekatan kreatif yang dapat dikembangkan lebih lanjut.</p>
+ </article>
+ <article class="project glass pixelcore-demo"><span class="num">PIXELCORE DEMO / 01</span><div class="pixelcore-frame"><iframe src="./pixelcore-demos/chime.html" title="Pixelcore wind chime animation" loading="lazy"></iframe></div><h3>Wind Chime</h3><p>Lonceng angin bergerak mengikuti hembusan; tabung saling berayun dan merespons benturan.</p><a class="pixelcore-open" href="./pixelcore-demos/chime.html" target="_blank" rel="noopener">OPEN INTERACTIVE DEMO ↗</a></article>
+ <article class="project glass pixelcore-demo"><span class="num">PIXELCORE DEMO / 02</span><div class="pixelcore-frame"><iframe src="./pixelcore-demos/pressing.html" title="Pixelcore steam press animation" loading="lazy"></iframe></div><h3>Steam Press</h3><p>Mesin press bekerja dengan uap, gerakan pakaian, dan efek atmosfer yang saling terhubung.</p><a class="pixelcore-open" href="./pixelcore-demos/pressing.html" target="_blank" rel="noopener">OPEN INTERACTIVE DEMO ↗</a></article>
+ <article class="project glass pixelcore-demo"><span class="num">PIXELCORE DEMO / 03</span><div class="pixelcore-frame"><iframe src="./pixelcore-demos/tipping.html" title="Pixelcore bamboo water tube animation" loading="lazy"></iframe></div><h3>Bamboo Water Tube</h3><p>Tabung bambu terisi air, bergerak menumpahkan air, memicu riak, dan mengusik salju.</p><a class="pixelcore-open" href="./pixelcore-demos/tipping.html" target="_blank" rel="noopener">OPEN INTERACTIVE DEMO ↗</a></article>
  <article class="project glass"><span class="num">MORE / SOON</span><h3>Next experiment</h3><p>Selalu ada ruang untuk ide baru, kolaborasi, dan tantangan berikutnya.</p><span class="tag">IN PROGRESS</span></article>
  </div></div></section>
 <section id="games" class="game-lounge">
